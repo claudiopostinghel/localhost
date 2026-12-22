@@ -6,6 +6,8 @@ A Chrome extension that turns your new-tab page into a live, terminal-style list
 
 Made for days spent on several projects at once. Open a new tab and the extension scans the common development ports, identifies the framework behind each server (Vite, Next.js, Astro, SvelteKit, Flask, Storybook, …), reads the real page title, and shows everything as a list you can drive from the keyboard.
 
+**[Try the live demo](https://claudiopostinghel.com/resources/localhost/demo/)** in your browser: the real new-tab page with simulated servers that start and stop. More on the [project page](https://claudiopostinghel.com/resources/localhost/).
+
 ## Features
 
 - **Initial multi-tier scan** on every new tab: tier 1 (~80 curated dev ports, done in well under a second), tier 2 (`3000–9999`, automatic) and tier 3 (`1024–65535`, opt-in from `settings` → `full scan`).
@@ -26,7 +28,7 @@ Made for days spent on several projects at once. Open a new tab and the extensio
 
 ## Install
 
-Until it's published on the Chrome Web Store, load it unpacked:
+The extension is on its way to the Chrome Web Store. Until it's live there, load it unpacked:
 
 1. Open `chrome://extensions`.
 2. Enable **Developer mode** (top right).
@@ -60,7 +62,9 @@ The custom order is stored in `chrome.storage.local` under `customOrder` as an a
 | `offscreen` | Run the hidden DOM that renders SPA pages so their post-hydration title can be read. |
 | host `http://localhost/*` and `http://127.0.0.1/*` | Probe local dev servers and inject the content script that reports their title. |
 
-The extension itself never makes network requests outside `localhost`/`127.0.0.1`.
+The extension itself never makes network requests outside `localhost`/`127.0.0.1` (the hidden frame that reads SPA titles renders your local page, so whatever that page loads on its own loads as in a normal tab), and everything it remembers stays in `chrome.storage.local`. Full text: [privacy policy](https://claudiopostinghel.com/resources/localhost/privacy/).
+
+The store listing, its images and the answers to the privacy questions are in [`docs/store/`](docs/store/LISTING.md).
 
 ## Development
 

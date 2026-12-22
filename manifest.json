@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "Localhost Inspector",
   "version": "1.0.0",
-  "description": "Shows the servers listening on localhost every time you open a new tab.",
+  "description": "A terminal-style new tab that lists every dev server running on localhost, with framework, port and real page title.",
+  "homepage_url": "https://claudiopostinghel.com/resources/localhost/",
   "permissions": ["storage", "offscreen"],
   "host_permissions": [
     "http://localhost/*",
