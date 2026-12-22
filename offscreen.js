@@ -113,6 +113,9 @@ async function handleProbeFavicon(url, faviconUrl) {
   if (!state) return;
   if (!faviconUrl || state.latestFaviconUrl === faviconUrl) return;
   state.latestFaviconUrl = faviconUrl;
+  // A local page may point its icon at a CDN: the extension only fetches
+  // icons served by the machine itself.
+  if (!isLoopbackUrl(faviconUrl)) return;
   try {
     const res = await fetch(faviconUrl, { cache: "no-store", credentials: "omit" });
     if (!res.ok) return;
@@ -130,6 +133,15 @@ async function handleProbeFavicon(url, faviconUrl) {
       faviconDataUrl: dataUrl
     }).catch(() => {});
   } catch {}
+}
+
+function isLoopbackUrl(url) {
+  try {
+    const host = new URL(url).hostname;
+    return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+  } catch {
+    return false;
+  }
 }
 
 function blobToDataUrl(blob) {

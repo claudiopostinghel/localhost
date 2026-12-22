@@ -747,9 +747,34 @@ settingsToggleEl.addEventListener("click", (e) => {
 
 // Render guard: while in reorder mode, background events mutate state but
 // the DOM stays put. The mode's commit/cancel triggers a final render().
+// The inline editors (label, favorite URL or name) live inside the rows that
+// render() rebuilds. A background update while one is open (a server starting
+// or stopping, a late page title) would remove the input, commit half a word on
+// blur and send the next keystrokes to the list shortcuts. So updates wait
+// until the edit is over, then render once.
+let labelEditInProgress = false;
+let renderDeferred = false;
+
+function inlineEditOpen() {
+  return labelEditInProgress || favEditInProgress;
+}
+
 function maybeRender() {
   if (reorderMode) return;
+  if (inlineEditOpen()) {
+    renderDeferred = true;
+    return;
+  }
   render();
+}
+
+// Called by each inline editor once it has committed or cancelled.
+function afterInlineEdit() {
+  setTimeout(() => {
+    if (!renderDeferred || inlineEditOpen() || reorderMode) return;
+    renderDeferred = false;
+    render();
+  }, 0);
 }
 
 // ===== Reorder mode =====
@@ -1059,7 +1084,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
     favoritesArr = changes.favorites.newValue || [];
     needsRender = true;
   }
-  if (needsRender && !reorderMode) render();
+  if (needsRender) maybeRender();
 });
 
 function offlineHitFromRow(row) {
@@ -1092,8 +1117,9 @@ function startLabel(row, hit) {
   nameEl.appendChild(input);
   input.focus();
   input.select();
+  labelEditInProgress = true;
   let done = false;
-  const finalize = (action) => { if (done) return; done = true; action(); };
+  const finalize = (action) => { if (done) return; done = true; labelEditInProgress = false; action(); afterInlineEdit(); };
   const commit = () => finalize(() => {
     const name = input.value.trim();
     if (!name || name === (hit.title || "").trim()) {
@@ -1157,7 +1183,7 @@ function startAddFavoriteInline() {
   nameEl.appendChild(input);
   input.focus();
   let done = false;
-  const finalize = (action) => { if (done) return; done = true; favEditInProgress = false; action(); };
+  const finalize = (action) => { if (done) return; done = true; favEditInProgress = false; action(); afterInlineEdit(); };
   const commit = () => finalize(async () => {
     const raw = input.value.trim();
     if (!raw) { nameEl.textContent = original; return; }
@@ -1206,7 +1232,7 @@ function createFavoriteDraftAfter(afterId) {
   setSelected(navRows().indexOf(draft));
   input.focus();
   let done = false;
-  const finalize = (action) => { if (done) return; done = true; favEditInProgress = false; action(); };
+  const finalize = (action) => { if (done) return; done = true; favEditInProgress = false; action(); afterInlineEdit(); };
   const commit = () => finalize(async () => {
     const raw = input.value.trim();
     draft.remove();
@@ -1243,7 +1269,7 @@ function startFavoriteLabel(row, fav) {
   input.focus();
   input.select();
   let done = false;
-  const finalize = (action) => { if (done) return; done = true; favEditInProgress = false; action(); };
+  const finalize = (action) => { if (done) return; done = true; favEditInProgress = false; action(); afterInlineEdit(); };
   const commit = () => finalize(async () => {
     const value = input.value.trim();
     if (value) await renameFavorite(fav.id, value);
