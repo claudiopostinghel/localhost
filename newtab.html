@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>localhost</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main class="container">
+    <div class="term-window">
+      <header class="term-bar">
+        <span class="term-dots">
+          <span class="td close"></span>
+          <span class="td min"></span>
+          <span class="td max"></span>
+        </span>
+        <h1 class="term-title"><span class="live-dot"></span><span id="term-title-text">localhost</span></h1>
+      </header>
+
+      <div class="term-body">
+        <div class="status decoration">
+          <span><span class="prompt">$</span> <span id="status-text">localhost --scan</span></span>
+          <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        </div>
+
+        <section class="list" id="list-projects" tabindex="0">
+          <div class="row row-header row-table-header"><span class="cursor">  </span><span class="c-status">  </span><span class="c-name">name                                              </span>  <span class="c-fw">framework  </span>  <span class="c-port">port</span></div>
+
+          <div id="dynamic-favorites"></div>
+
+          <a class="row row-add-favorite" id="add-favorite-row" href="#" hidden><span class="cursor">▸ </span><span class="c-status">+ </span><span class="c-name">Add Favorite</span></a>
+
+          <a class="row row-cmd row-toggle" id="fav-archive-toggle" href="#" hidden><span class="cursor">▸ </span><span class="toggle-glyph">▶</span>  <span class="toggle-label">archived favorites (0)</span></a>
+
+          <div id="dynamic-fav-archive"></div>
+
+          <div class="row row-spacer" id="fav-spacer"> </div>
+
+          <div id="dynamic-projects"></div>
+
+          <div class="row row-scanning" id="scan-row" hidden><span class="cursor">  </span><span class="c-status" id="scan-spin">⠋ </span><span class="c-name" id="scan-name">Scanning... (port <span id="scan-port">3000</span>)</span></div>
+
+          <div class="row row-spacer"> </div>
+
+          <a class="row row-cmd row-toggle" id="settings-toggle" href="#"><span class="cursor">▸ </span><span class="toggle-glyph">▶</span>  <span class="toggle-label">settings</span></a>
+
+          <div id="dynamic-settings">
+            <a class="row row-cmd set-row" id="decorations-row" href="#" hidden><span class="cursor">▸ </span><span class="c-name">❖  decorations</span><span class="c-state">  ·  on</span></a>
+            <a class="row row-cmd set-row" id="tableheader-row" href="#" hidden><span class="cursor">▸ </span><span class="c-name">≡  table header</span><span class="c-state">  ·  on</span></a>
+            <a class="row row-cmd set-row" id="fullscan-row" href="#" hidden><span class="cursor">▸ </span><span class="c-name">⚡  full scan</span><span class="c-state">  ·  off</span></a>
+          </div>
+
+          <a class="row row-cmd row-toggle" id="archive-toggle" href="#" hidden><span class="cursor">▸ </span><span class="toggle-glyph">▶</span>  <span class="toggle-label">archive (0)</span></a>
+
+          <div id="dynamic-archive"></div>
+
+          <a class="row row-cmd row-toggle" id="sys-toggle" href="#"><span class="cursor">▸ </span><span class="toggle-glyph">▶</span>  <span class="toggle-label">system / empty ports (0)</span></a>
+
+          <div id="dynamic-system"></div>
+
+          <div class="row row-divider row-help-divider">    ───────────────────────────────────────────────────────────────────────────────────────────</div>
+          <div class="row row-help">    <span class="kbd">↑↓</span> navigate    <span class="kbd">enter</span> open    <span class="kbd">⌘+enter</span> new tab    <span class="kbd">l</span> label    <span class="kbd">a</span> archive    <span class="kbd">r</span> reorder    <span class="kbd">n</span> new fav    <span class="kbd">del</span> forget</div>
+        </section>
+
+        <div class="empty" id="empty" hidden>
+          <p>No localhost servers running.</p>
+          <p class="hint">Start a dev server and reopen this tab.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="debug-panel" id="debug-panel">
+      <a class="debug-toggle row-toggle" id="debug-toggle" href="#"><span class="toggle-glyph">▶</span>  <span class="toggle-label">debug log (0)</span></a>
+      <div class="debug-body" id="debug-body" hidden>
+        <div class="debug-toolbar">
+          <button type="button" id="debug-copy">copy all</button>
+          <button type="button" id="debug-clear">clear</button>
+        </div>
+        <pre class="debug-out" id="debug-out"></pre>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="newtab.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>localhost · dev</title>
+  <link rel="stylesheet" href="../newtab.css">
+  <style>
+    /* devel-only: shortcut legend right below the list, separator margin below the legend */
+    .row-help-divider { margin-top: 0; }
+    .row-help { margin-bottom: 18px; }
+
+    /* devel-only: space below the dynamic containers when they have visible rows */
+    #dynamic-settings:has(.set-row:not([hidden])),
+    #dynamic-archive:has(.arc-row:not([hidden])),
+    #dynamic-system:has(.sys-row:not([hidden])),
+    #dynamic-fav-archive:has(.favorite:not([hidden])) {
+      margin-bottom: 1.5em;
+    }
+
+    /* devel-only: a grey dot instead of the green triangle on toggles, with a
+       fixed 2ch width so the label lines up with the "name" column of the project rows.
+       The ▶/← glyph stays in the flow (1ch) but is invisible (color: transparent); ::before adds the dot. */
+    .row-toggle .toggle-glyph {
+      display: inline-block;
+      width: 2ch;
+      color: transparent;
+    }
+    .row-toggle .toggle-glyph::before {
+      content: '•';
+      color: var(--mute);
+    }
+
+    /* devel-only: indent the rows inside settings by one block */
+    #dynamic-settings .set-row { padding-left: calc(8px + 3ch); }
+  </style>
+  <script src="chrome-stub.js"></script>
+</head>
+<body>
+  <main class="container">
+    <div class="term-window">
+      <header class="term-bar">
+        <span class="term-dots">
+          <span class="td close"></span>
+          <span class="td min"></span>
+          <span class="td max"></span>
+        </span>
+        <h1 class="term-title"><span class="live-dot"></span><span id="term-title-text">localhost</span></h1>
+      </header>
+
+      <div class="term-body">
+        <div class="status decoration">
+          <span><span class="prompt">$</span> <span id="status-text">localhost --scan</span></span>
+          <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        </div>
+
+        <section class="list" id="list-projects" tabindex="0">
+          <div class="row row-header row-table-header"><span class="cursor">  </span><span class="c-status">  </span><span class="c-name">name                                              </span>  <span class="c-fw">framework  </span>  <span class="c-port">port</span></div>
+
+          <div id="dynamic-favorites"></div>
+
+          <a class="row row-add-favorite" id="add-favorite-row" href="#" hidden><span class="cursor">▸ </span><span class="c-status">+ </span><span class="c-name">Add Favorite</span></a>
+
+          <a class="row row-cmd row-toggle" id="fav-archive-toggle" href="#" hidden><span class="cursor">▸ </span><span class="toggle-glyph">▶</span>  <span class="toggle-label">archived favorites (0)</span></a>
+
+          <div id="dynamic-fav-archive"></div>
+
+          <div class="row row-spacer" id="fav-spacer"> </div>
+
+          <div id="dynamic-projects"></div>
+
+          <div class="row row-scanning" id="scan-row" hidden><span class="cursor">  </span><span class="c-status" id="scan-spin">⠋ </span><span class="c-name" id="scan-name">Scanning... (port <span id="scan-port">3000</span>)</span></div>
+
+          <div class="row row-spacer"> </div>
+
+
+          <div class="row row-divider row-help-divider">    ───────────────────────────────────────────────────────────────────────────────────────────</div>
+          <div class="row row-help">    <span class="kbd">↑↓</span> navigate    <span class="kbd">enter</span> open    <span class="kbd">⌘+enter</span> new tab    <span class="kbd">l</span> label    <span class="kbd">a</span> archive    <span class="kbd">r</span> reorder    <span class="kbd">n</span> new fav    <span class="kbd">del</span> forget</div>
+
+          <a class="row row-cmd row-toggle" id="settings-toggle" href="#"><span class="cursor">▸ </span><span class="toggle-glyph">▶</span><span class="toggle-label">settings</span></a>
+
+          <div id="dynamic-settings">
+            <a class="row row-cmd set-row" id="decorations-row" href="#" hidden><span class="cursor">▸ </span><span class="c-name">❖  decorations</span><span class="c-state">  ·  on</span></a>
+            <a class="row row-cmd set-row" id="tableheader-row" href="#" hidden><span class="cursor">▸ </span><span class="c-name">≡  table header</span><span class="c-state">  ·  on</span></a>
+            <a class="row row-cmd set-row" id="fullscan-row" href="#" hidden><span class="cursor">▸ </span><span class="c-name">⚡  full scan</span><span class="c-state">  ·  off</span></a>
+          </div>
+
+          <a class="row row-cmd row-toggle" id="archive-toggle" href="#" hidden><span class="cursor">▸ </span><span class="toggle-glyph">▶</span><span class="toggle-label">archive (0)</span></a>
+
+          <div id="dynamic-archive"></div>
+
+          <a class="row row-cmd row-toggle" id="sys-toggle" href="#"><span class="cursor">▸ </span><span class="toggle-glyph">▶</span><span class="toggle-label">system / empty ports (0)</span></a>
+
+          <div id="dynamic-system"></div>
+        </section>
+
+        <div class="empty" id="empty" hidden>
+          <p>No localhost servers running.</p>
+          <p class="hint">Start a dev server and reopen this tab.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="debug-panel" id="debug-panel">
+      <a class="debug-toggle row-toggle" id="debug-toggle" href="#"><span class="toggle-glyph">▶</span>  <span class="toggle-label">debug log (0)</span></a>
+      <div class="debug-body" id="debug-body" hidden>
+        <div class="debug-toolbar">
+          <button type="button" id="debug-copy">copy all</button>
+          <button type="button" id="debug-clear">clear</button>
+        </div>
+        <pre class="debug-out" id="debug-out"></pre>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="../newtab.js"></script>
+
+  <script>
+    // Dev hot reload: HEAD polling on the relevant sources. When one of them
+    // changes Last-Modified/ETag → location.reload(). Standard pattern for
+    // static HTML served by http.server without a custom backend.
+    (async function () {
+      const targets = [
+        '../newtab.js',
+        '../newtab.css',
+        '../storage.js',
+        'chrome-stub.js',
+        location.pathname
+      ];
+      const last = new Map();
+      while (true) {
+        try {
+          for (const path of targets) {
+            const r = await fetch(path, { method: 'HEAD', cache: 'no-store' });
+            const lm = r.headers.get('last-modified') || r.headers.get('etag');
+            if (last.has(path) && lm && lm !== last.get(path)) {
+              location.reload();
+              return;
+            }
+            if (lm) last.set(path, lm);
+          }
+        } catch {}
+        await new Promise(r => setTimeout(r, 1500));
+      }
+    })();
+  </script>
+</body>
+</html>
