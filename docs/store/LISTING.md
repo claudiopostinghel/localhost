@@ -34,8 +34,8 @@ WHAT IT DOES
 • Then checks the common ports, and every port you used in the last 7 days, every second: servers you start there appear and the ones you stop drop out almost at once.
 • Keeps the projects you used in the last 7 days as dimmed rows after their server stops.
 • Reads the real page title, even for single-page apps that set it with JavaScript.
-• Recognises the framework: Vite, Next.js, Nuxt, Astro, SvelteKit, Remix, Angular, Storybook, Flask, FastAPI, Express and more.
-• Moves system endpoints (macOS Control Center, AirTunes, Discord, Chrome DevTools) into their own collapsed section.
+• Recognises the framework behind each server, from the page itself or from the server's headers.
+• Moves system endpoints into their own collapsed section, so they don't clutter the list.
 
 KEYBOARD FIRST
 ↑↓ or j/k to move, enter to open, ⌘+enter to open a favorite in a new tab, l to relabel, a to archive, r to reorder, n to add a favorite. The legend at the bottom shows only the keys that apply to the selected row.
