@@ -6,7 +6,7 @@ A Chrome extension that turns your new-tab page into a live, terminal-style list
 
 Made for days spent on several projects at once. Open a new tab and the extension scans the common development ports, identifies the framework behind each server (Vite, Next.js, Astro, SvelteKit, Flask, Storybook, …), reads the real page title, and shows everything as a list you can drive from the keyboard.
 
-**[Try the live demo](https://claudiopostinghel.com/resources/localhost/demo/)** in your browser: the real new-tab page with simulated servers that start and stop. More on the [project page](https://claudiopostinghel.com/resources/localhost/).
+**[Add it from the Chrome Web Store](https://chromewebstore.google.com/detail/localhost-inspector/ekmgkpmlohjmccnbjkabnlnihmoapogp)**, or **[try the live demo](https://claudiopostinghel.com/resources/localhost/demo/)** first in your browser: the real new-tab page with simulated servers that start and stop. More on the [project page](https://claudiopostinghel.com/resources/localhost/).
 
 ## Features
 
@@ -28,7 +28,9 @@ Made for days spent on several projects at once. Open a new tab and the extensio
 
 ## Install
 
-The extension is on its way to the Chrome Web Store. Until it's live there, load it unpacked:
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/localhost-inspector/ekmgkpmlohjmccnbjkabnlnihmoapogp), then open a new tab.
+
+To run it from the source instead, load it unpacked:
 
 1. Open `chrome://extensions`.
 2. Enable **Developer mode** (top right).
